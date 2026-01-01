@@ -30,6 +30,25 @@ if (!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]:
     Break
 }
 
+
+# ---------------------------------------------------------------------------
+# 0. DIAGNÓSTICO E INFORME DE PROCESOS
+# ---------------------------------------------------------------------------
+Write-Host "`n[0/9] Analizando Procesos Activos (Top Consumo)..." -ForegroundColor Yellow
+
+# Mostrar Top 20 RAM
+Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 20 ProcessName, Id, @{N='Mem(MB)';E={[math]::Round($_.WorkingSet64/1MB,2)}} | Format-Table -AutoSize
+
+# Limpieza Automática de Procesos Zombie/Residuales
+Write-Host "Verificando procesos residuales (Git, RDP)..."
+$procs = Get-Process -Name git, msrdc -ErrorAction SilentlyContinue
+if ($procs) {
+    $procs | Stop-Process -Force -ErrorAction SilentlyContinue
+    Write-Host " - Detectados y eliminados $(($procs).Count) procesos residuales." -ForegroundColor Green
+} else {
+    Write-Host " - No se encontraron procesos residuales." -ForegroundColor Green
+}
+
 Write-Host ">>> INICIANDO OPTIMIZACIÓN TOTAL DEL PC <<<" -ForegroundColor Cyan
 
 # ---------------------------------------------------------------------------

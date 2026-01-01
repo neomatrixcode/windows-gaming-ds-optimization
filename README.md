@@ -10,6 +10,10 @@ A diferencia de otros "debloaters" genéricos, este script **respeta** component
 
 ## ⚡ Características Principales
 
+### 0. 🕵️ Diagnosis & Process Cleanup (Nuevo)
+*   **Top 20 Memory Hog Report**: Muestra instantáneamente los procesos que más RAM consumen al iniciar el script.
+*   **Process Killer Automático**: Detecta y elimina procesos "zombies" residuales comunes en entornos de desarrollo (`git.exe`, `msrdc.exe` RDP) para liberar memoria inmediatamente.
+
 ### 1. 🎮 Gaming & Latencia (Low Latency)
 *   **MSI Mode (Message Signaled Interrupts)**: Activación forzada para GPU NVIDIA (Reduce latencia de drivers).
 *   **Network Throttling OFF**: Deshabilita `NetworkThrottlingIndex` y Nagle's Algorithm (TCPNoDelay).
